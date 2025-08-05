@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Batch Conversion{% endblock %}
+{% block content %}
+
+<h1 class="mb-4">Batch Coordinate Conversion</h1>
+
+<div class="conversion-form">
+    <div class="alert alert-info">
+        <h5><i class="fas fa-info-circle"></i> CSV Format Requirements</h5>
+        <p>Your CSV file must have columns named "X" and "Y" with coordinate values:</p>
+        <code>
+        X,Y<br>
+        -164592.400,-454098.800<br>
+        -150000.000,-400000.000<br>
+        ...
+        </code>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        
+        <div class="form-group mb-3">
+            <label for="id_conversion_type">Conversion Type</label>
+            {{ form.conversion_type }}
+        </div>
+        
+        <div class="form-group mb-3">
+            <label for="id_csv_file">Upload CSV File</label>
+            {{ form.csv_file }}
+            <div class="form-text">{{ form.csv_file.help_text }}</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-upload"></i> Convert Batch
+        </button>
+    </form>
+</div>
+
+<div class="mt-4">
+    <h4>Sample CSV Template</h4>
+    <p>You can download this template and fill it with your coordinates:</p>
+    
+    <div class="card">
+        <div class="card-body">
+            <h6>sample_coordinates.csv</h6>
+            <pre>X,Y
+-164592.400,-454098.800
+-150000.000,-400000.000
+-200000.000,-350000.000</pre>
+            <button class="btn btn-sm btn-outline-primary" onclick="downloadTemplate()">
+                <i class="fas fa-download"></i> Download Template
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+function downloadTemplate() {
+    const csvContent = "X,Y\n-164592.400,-454098.800\n-150000.000,-400000.000\n-200000.000,-350000.000";
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.setAttribute('hidden', '');
+    a.setAttribute('href', url);
+    a.setAttribute('download', 'sample_coordinates.csv');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+}
+</script>
+
+{% endblock %}

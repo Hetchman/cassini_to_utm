@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% block title %}About{% endblock %}
+{% block content %}
+
+<h1 class="mb-4">About Cassini to UTM Converter</h1>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3>Overview</h3>
+                <p>This web application provides accurate coordinate conversion between Cassini and UTM coordinate systems specifically for Kenya, using the Arc 1960 datum.</p>
+                
+                <h4>Transformation Formula</h4>
+                <p>The conversion uses an affine transformation with the following formula:</p>
+                <div class="bg-light p-3 rounded">
+                    <code>
+                        E = aX - bY + Tx<br>
+                        N = bX + aY + Ty
+                    </code>
+                </div>
+                <p class="mt-2">Where:</p>
+                <ul>
+                    <li><strong>X, Y:</strong> Cassini coordinates</li>
+                    <li><strong>E, N:</strong> UTM Easting and Northing</li>
+                    <li><strong>a, b:</strong> Rotation and scale parameters</li>
+                    <li><strong>Tx, Ty:</strong> Translation parameters</li>
+                </ul>
+                
+                <h4>Default Parameters</h4>
+                <p>The application uses the following default transformation parameters for Kenya:</p>
+                <table class="table table-bordered">
+                    <tr><td><strong>a</strong></td><td>0.304963803</td></tr>
+                    <tr><td><strong>b</strong></td><td>0.00023530621</td></tr>
+                    <tr><td><strong>Tx</strong></td><td>277440.3028</td></tr>
+                    <tr><td><strong>Ty</strong></td><td>10000245.1240</td></tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3>Kenya UTM Zones</h3>
+                <ul>
+                    <li><strong>UTM Zone 36N:</strong> Western Kenya (longitude < 36°)</li>
+                    <li><strong>UTM Zone 37N:</strong> Central and Eastern Kenya (longitude ≥ 36°)</li>
+                    <li><strong>UTM Zone 37S:</strong> Rare, southern parts only</li>
+                </ul>
+                
+                <h4>Coordinate Ranges</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Cassini (typical ranges):</h5>
+                        <ul>
+                            <li>X: -500,000 to 500,000 meters</li>
+                            <li>Y: -1,000,000 to 500,000 meters</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>UTM (typical ranges):</h5>
+                        <ul>
+                            <li>Easting: 100,000 to 800,000 meters</li>
+                            <li>Northing: 9,000,000 to 10,500,000 meters</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <h4>Features</h4>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success"></i> Single coordinate conversion</li>
+                    <li><i class="fas fa-check text-success"></i> Batch CSV upload</li>
+                    <li><i class="fas fa-check text-success"></i> Custom parameters</li>
+                    <li><i class="fas fa-check text-success"></i> Conversion history</li>
+                    <li><i class="fas fa-check text-success"></i> REST API endpoint</li>
+                    <li><i class="fas fa-check text-success"></i> Copy to clipboard</li>
+                    <li><i class="fas fa-check text-success"></i> CSV export</li>
+                </ul>
+                
+                <h4>API Usage</h4>
+                <p>You can also use the REST API endpoint:</p>
+                <div class="bg-light p-2 rounded">
+                    <small>
+                        <strong>POST</strong> /api/convert/<br>
+                        Content-Type: application/json
+                    </small>
+                </div>
+                
+                <h4>Example API Request</h4>
+                <pre class="bg-dark text-light p-2 rounded"><small>{
+  "conversion_type": "cassini_to_utm",
+  "x": -164592.400,
+  "y": -454098.800
+}</small></pre>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-body">
+                <h4>Test Case</h4>
+                <p>Verify the conversion with this test case:</p>
+                <table class="table table-sm">
+                    <tr>
+                        <td colspan="2"><strong>Input (Cassini):</strong></td>
+                    </tr>
+                    <tr>
+                        <td>X:</td>
+                        <td>-164592.400</td>
+                    </tr>
+                    <tr>
+                        <td>Y:</td>
+                        <td>-454098.800</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><strong>Expected Output (UTM):</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Easting:</td>
+                        <td>227352.400</td>
+                    </tr>
+                    <tr>
+                        <td>Northing:</td>
+                        <td>9861722.700</td>
+                    </tr>
+                </table>
+                <p><small>Tolerance: ±1.0 meter</small></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

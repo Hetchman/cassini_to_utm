@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Conversion History{% endblock %}
+{% block content %}
+
+<h1 class="mb-4">Conversion History</h1>
+
+{% if conversions %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Input X</th>
+                    <th>Input Y</th>
+                    <th>Output X</th>
+                    <th>Output Y</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for conversion in conversions %}
+                <tr>
+                    <td>
+                        {% if conversion.conversion_type == 'cassini_to_utm' %}
+                            <span class="badge bg-primary">Cassini → UTM</span>
+                        {% else %}
+                            <span class="badge bg-success">UTM → Cassini</span>
+                        {% endif %}
+                    </td>
+                    <td class="coordinate-display">{{ conversion.input_x }}</td>
+                    <td class="coordinate-display">{{ conversion.input_y }}</td>
+                    <td class="coordinate-display">{{ conversion.output_x }}</td>
+                    <td class="coordinate-display">{{ conversion.output_y }}</td>
+                    <td>{{ conversion.created_at|date:"M d, Y H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <h5><i class="fas fa-info-circle"></i> No conversion history</h5>
+        <p>No conversions have been performed yet. <a href="{% url 'converter:index' %}">Start converting coordinates</a> to see them here.</p>
+    </div>
+{% endif %}
+
+{% endblock %}

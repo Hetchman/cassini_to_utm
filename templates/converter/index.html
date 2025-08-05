@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block title %}Coordinate Conversion{% endblock %}
+{% block content %}
+
+    <h1 class="mb-4">Coordinate Conversion</h1>
+    
+    <div class="conversion-form">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group mb-4">
+                        <label for="id_conversion_type" class="coordinate-label">
+                            <i class="fas fa-exchange-alt me-2"></i>Conversion Type
+                        </label>
+                        <div class="conversion-type-wrapper">
+                            {{ form.conversion_type }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <div class="coordinate-input-container">
+                        <div class="form-group mb-0">
+                            <label for="id_x_coordinate" class="coordinate-label">
+                                <i class="fas fa-arrows-alt-h me-2"></i>X Coordinate (Easting)
+                            </label>
+                            <div class="input-group">
+                                {{ form.x_coordinate }}
+                                <span class="input-group-text">
+                                    <i class="fas fa-ruler-horizontal"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="coordinate-input-container">
+                        <div class="form-group mb-0">
+                            <label for="id_y_coordinate" class="coordinate-label">
+                                <i class="fas fa-arrows-alt-v me-2"></i>Y Coordinate (Northing)
+                            </label>
+                            <div class="input-group">
+                                {{ form.y_coordinate }}
+                                <span class="input-group-text">
+                                    <i class="fas fa-ruler-vertical"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-check mb-3">
+                        {{ form.custom_parameters }}
+                        <label class="form-check-label" for="id_custom_parameters">Use custom transformation parameters</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="custom-params">
+                <h5 class="mb-3">Custom Parameters</h5>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="id_a_parameter" class="form-label">a (Scale and rotation)</label>
+                            {{ form.a_parameter }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="id_b_parameter" class="form-label">b (Rotation)</label>
+                            {{ form.b_parameter }}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="id_tx_parameter" class="form-label">Tx (Easting offset)</label>
+                            {{ form.tx_parameter }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="id_ty_parameter" class="form-label">Ty (Northing offset)</label>
+                            {{ form.ty_parameter }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Convert</button>
+        </form>
+
+        {% if result %}
+            <div class="result-card mt-4">
+                <h4>Conversion Result</h4>
+                <p class="coordinate-display">
+                    {{ result.result_label_x }}: {{ result.output_x }}<br>
+                    {{ result.result_label_y }}: {{ result.output_y }}
+                </p>
+                <button class="btn btn-secondary" onclick="copyToClipboard('{{ result.output_x }}, {{ result.output_y }}')">Copy to Clipboard</button>
+            </div>
+        {% endif %}
+    </div>
+
+{% endblock %}
